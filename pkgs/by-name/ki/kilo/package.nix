@@ -7,7 +7,6 @@
   installShellFiles,
   makeBinaryWrapper,
   models-dev,
-  nix-update-script,
   nodejs,
   ripgrep,
   sysctl,
@@ -187,12 +186,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       config = "${placeholder "out"}/share/kilocode/config.json";
       tui = "${placeholder "out"}/share/kilocode/tui.json";
     };
-    updateScript = nix-update-script {
-      extraArgs = [
-        "--subpackage"
-        "node_modules"
-      ];
-    };
+    updateScript = ./update.py;
   };
 
   meta = {
